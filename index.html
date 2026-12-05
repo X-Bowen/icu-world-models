@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditing ICU World Models</title>
+<meta name="description" content="Auditing ICU World Models: Support, Predictive Utility, and Intervention Response. WMHS workshop, NeurIPS 2026.">
+<meta property="og:title" content="Auditing ICU World Models">
+<meta property="og:description" content="Forecasting well is not the same as simulating treatment. WMHS workshop, NeurIPS 2026.">
+<meta property="og:image" content="poster.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: an academic project page, calm and exact, no promotion of any model
+   IDEA   the poster's companion: same navy header, same claim, same four checks, plus what a poster cannot hold
+   PICTURE the poster itself beside the claim, linking to the full PDF
+   COLOUR navy band as on the poster header, white ground, maroon answers, gold for the main action and the takeaway
+   TYPE   Hanken Grotesk 700 for titles and answers, 400 for text
+   LAYOUT header band; claim + poster side by side from 900px (stacked on phones); abstract; four checks 2x2; takeaway band; updates, citation, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1820);--ink:light-dark(#16222a,#e6edf0);--muted:light-dark(#566770,#9db0b8);--band:light-dark(#103a4c,#0f2b38);--onband:#c9d7dc;--answer:light-dark(#8c1d40,#ee98b2);--gold:#e3aa2f;--rule:light-dark(#d4dfe3,#21404d);--card:light-dark(#f3f7f8,#11252f);--code:light-dark(#f3f5f6,#0f2129)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{scroll-padding-top:24px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:var(--band);color:#fff}
+h1{font-size:clamp(28px,4.6vw,46px);line-height:1.07;letter-spacing:-.02em;margin:0 0 18px;font-weight:700;text-wrap:balance;max-width:22ch}
+.authors{margin:0;font-size:18px;font-weight:500}
+.authors sup,.affil sup{font-size:.68em}
+.affil{margin:4px 0 0;color:var(--onband);font-size:15px}
+.venue{margin:14px 0 0;color:var(--onband);font-size:15px;max-width:70ch}
+.venue b{color:#fff;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 20px;border-radius:10px;border:2px solid transparent;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;background:none}
+.btn.main{background:var(--gold);color:#13232b}
+.btn.alt{color:#fff;border-color:#6a909e}
+.btn.plain{color:var(--ink);border-color:var(--rule)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{display:grid;gap:clamp(24px,4vw,48px);align-items:center}
+.claim{margin:0 0 14px;font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
+.hero p.lead{margin:0 0 12px;max-width:60ch}
+.posterlink{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--rule);box-shadow:0 2px 10px rgb(0 0 0 / .12);max-width:440px;justify-self:center}
+.posterlink img{display:block;width:100%;height:auto}
+.cap{margin:8px 0 0;color:var(--muted);font-size:14px;text-align:center}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.12;letter-spacing:-.01em;margin:0 0 14px}
+.abstract{max-width:72ch;margin:0}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.checks li{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.q{margin:0;font-weight:700;font-size:17px}
+.a{margin:6px 0 8px;color:var(--answer);font-weight:700;font-size:clamp(23px,3.2vw,29px);line-height:1.1;letter-spacing:-.01em}
+.e{margin:0;max-width:62ch}
+.num{white-space:nowrap}
+.take{background:var(--band);color:#fff}
+.take h2{color:var(--gold);font-size:clamp(25px,3.6vw,36px);max-width:26ch}
+.take p{margin:12px 0 0;max-width:64ch;color:#e6edf0;font-size:17px}
+.take b{color:var(--gold)}
+.cols{display:grid;gap:clamp(28px,4vw,48px)}
+.updates{list-style:none;margin:0;padding:0}
+.updates li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+.updates time{color:var(--muted);white-space:nowrap}
+pre{overflow-x:auto;background:var(--code);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0 0 12px}
+.contact p{margin:0 0 12px;max-width:62ch}
+.contact .addr{font-weight:600}
+footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule)}
+footer p{margin:0 0 8px;max-width:76ch}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.checks{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.updates li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Auditing ICU World Models: Support, Predictive Utility, and Intervention Response</h1>
+    <p class="authors">Bowen Xi<sup>1</sup>, Anna L. Silverman<sup>2</sup>, Siddharth Singh<sup>2</sup>, Imon Banerjee<sup>2</sup></p>
+    <p class="affil"><sup>1</sup>Arizona State University &nbsp; <sup>2</sup>Mayo Clinic</p>
+    <p class="venue"><b>WMHS workshop, NeurIPS 2026</b> · World Models for High-Stakes Health: Reliable Clinical Trial Simulation and Intervention-Aware Reasoning · Atlanta</p>
+    <div class="actions">
+      <a class="btn main" href="poster.pdf">Poster (PDF)</a>
+      <a class="btn alt" id="paper" hidden rel="noopener">Paper</a>
+      <a class="btn alt" id="code" hidden rel="noopener">Code</a>
+      <a class="btn alt" href="#contact">Feedback and contact</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap hero">
+      <div>
+        <p class="claim">Forecasting well is not the same as simulating treatment.</p>
+        <p class="lead">Clinical world models aim to predict patient trajectories under specified treatment choices. We audit five ICU world-model variants on 73,073 MIMIC-IV ICU stays with the same four checks: whether rollouts add value beyond a no-dynamics readout, whether forecasts hold up near ICU death, whether predictions use treatment inputs, and whether such checks would catch hidden confounding.</p>
+        <p class="lead">No single check certifies a world model, and none of these checks identifies a treatment effect.</p>
+      </div>
+      <figure style="margin:0">
+        <a class="posterlink" href="poster.pdf"><img src="poster.png" alt="The WMHS poster: header, claim, four panels and takeaway" width="1200" height="1672"></a>
+        <p class="cap">The poster, 61 × 85 cm. Select it for the PDF.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>Abstract</h2>
+      <p class="abstract">Clinical world models aim to predict patient trajectories under specified treatment choices. We present a rollout credibility audit that examines whether predictions use treatment inputs, whether recursive dynamics add value beyond persistence and observed history, and how empirical assignment support and uncertainty constrain interpretation. Acquisition-history perturbations additionally test dependence on recorded information. Applications to 73,073 MIMIC-IV ICU stays include a latent model and historical comparisons with four recipe variants. Much long-horizon factual skill remains without the rolled latent; supplementary treatment deletions produce small mean responses. Aggregate uncertainty coverage masks undercoverage near ICU death. A known-truth simulation shows that predictive skill and apparent assignment support can coexist with substantial effect error under hidden confounding. The audit exposes query-, horizon- and model-specific limitations without identifying treatment effects or validating action selection.</p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <h2>Four checks, five models</h2>
+      <ol class="checks">
+        <li>
+          <p class="q">Do rollouts beat a no-dynamics readout?</p>
+          <p class="a">Barely, and one of five.</p>
+          <p class="e">One variant's rollout beats a readout with no dynamics at all (<span class="num">10.5%</span> vs. <span class="num">10.1%</span> skill over carry-forward at 25–48 h); the other four fall below it.</p>
+        </li>
+        <li>
+          <p class="q">Do forecasts hold up where it matters?</p>
+          <p class="a">Not near ICU death.</p>
+          <p class="e">Every evaluated model forecasts worse before ICU death, and the latent model's 90% bands cover only <span class="num">82%</span> of values there.</p>
+        </li>
+        <li>
+          <p class="q">Do the models use their treatment inputs?</p>
+          <p class="a">A little; sometimes it hurts.</p>
+          <p class="e">Deleting a transfusion or potassium input moves predictions by at most <span class="num">0.20 g/dL</span> and <span class="num">0.04 mEq/L</span>, against forecast errors of <span class="num">0.92–1.20 g/dL</span> and <span class="num">0.43–0.51 mEq/L</span>. Keeping the input makes Causal Transformer less accurate and medDreamer more accurate.</p>
+        </li>
+        <li>
+          <p class="q">Would these checks catch confounding?</p>
+          <p class="a">No.</p>
+          <p class="e">In a simulation with a hidden confounder, a learned model looks supported, forecasts well and gets 99% of effect signs right, yet its effect error is <span class="num">0.69</span>. The same learner given the confounder reaches <span class="num">0.22</span>.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band take">
+    <div class="wrap">
+      <h2>No single check certifies a world model.</h2>
+      <p>Report forecast skill, treatment-input use, subgroup uncertainty and known-truth checks separately.</p>
+      <p><b>Next steps:</b> build an ICU simulator with known treatment effects, realistic enough to rank world models against counterfactual truth.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap cols">
+      <div>
+        <h2>Updates</h2>
+        <ul class="updates">
+          <li><time datetime="2026-12-12">12 Dec 2026</time><span>Poster at the WMHS workshop, NeurIPS 2026, Atlanta: 12:55–13:55, Hall C1.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Citation</h2>
+<pre id="bib">@inproceedings{xi2026auditing,
+  title={Auditing {ICU} World Models: Support,
+    Predictive Utility, and Intervention Response},
+  author={Xi, Bowen and Silverman, Anna L. and
+    Singh, Siddharth and Banerjee, Imon},
+  booktitle={NeurIPS 2026 Workshop on World
+    Models for High-Stakes Health (WMHS)},
+  year={2026}
+}</pre>
+        <button class="btn plain" id="copybib" type="button">Copy BibTeX</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <h2>Feedback and contact</h2>
+      <p>We would like to hear which checks you would add, where the audit misses something, or how it applies to your own models.</p>
+      <div class="actions" style="margin-top:0">
+        <a class="btn main" href="mailto:bowenxi@asu.edu?subject=ICU%20world%20models%3A%20feedback">Email feedback or a question</a>
+        <button class="btn plain" id="copymail" type="button">Copy email address</button>
+        <a class="btn plain" id="form" hidden rel="noopener">Feedback form</a>
+      </div>
+      <p style="margin-top:12px">Email: <span class="addr">bowenxi@asu.edu</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>We estimate no treatment effect. Models use de-identified MIMIC-IV under its data-use agreement; single-centre data. Observational rollouts must not guide care or trial design. The comparison models are adapted recipes trained with finite budgets, not a ranking of model families.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // Set a URL to show its button; an empty value keeps the button hidden.
+  const LINKS = { paper: '', code: '', form: '' };
+  for (const id of Object.keys(LINKS)) {
+    const a = document.getElementById(id);
+    if (a && LINKS[id]) { a.href = LINKS[id]; a.hidden = false; }
+  }
+  const copyText = (btn, text, label) => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+      } catch (err) {
+        btn.textContent = 'Copy blocked: select the text';
+      }
+      setTimeout(() => { btn.textContent = label; }, 2500);
+    });
+  };
+  copyText(document.getElementById('copymail'), 'bowenxi@asu.edu', 'Copy email address');
+  copyText(document.getElementById('copybib'), document.getElementById('bib').textContent, 'Copy BibTeX');
+}
+</script>
+</body>
+</html>
