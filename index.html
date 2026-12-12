@@ -7,7 +7,8 @@
 <meta name="description" content="Auditing ICU World Models: Support, Predictive Utility, and Intervention Response. WMHS workshop, NeurIPS 2026.">
 <meta property="og:title" content="Auditing ICU World Models">
 <meta property="og:description" content="Forecasting well is not the same as simulating treatment. WMHS workshop, NeurIPS 2026.">
-<meta property="og:image" content="poster.png">
+<meta property="og:url" content="https://x-bowen.github.io/icu-world-models/">
+<meta property="og:image" content="https://x-bowen.github.io/icu-world-models/poster.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -83,7 +84,7 @@ footer p{margin:0 0 8px;max-width:76ch}
     <p class="venue"><b>WMHS workshop, NeurIPS 2026</b> · World Models for High-Stakes Health: Reliable Clinical Trial Simulation and Intervention-Aware Reasoning · Atlanta</p>
     <div class="actions">
       <a class="btn main" href="poster.pdf">Poster (PDF)</a>
-      <a class="btn alt" id="paper" hidden rel="noopener">Paper</a>
+      <a class="btn alt" id="paper" hidden rel="noopener">Paper (PDF)</a>
       <a class="btn alt" id="code" hidden rel="noopener">Code</a>
       <a class="btn alt" href="#contact">Feedback and contact</a>
     </div>
@@ -153,6 +154,7 @@ footer p{margin:0 0 8px;max-width:76ch}
       <div>
         <h2>Updates</h2>
         <ul class="updates">
+          <li><time datetime="2026-12-12">12 Dec 2026</time><span>Paper (PDF) posted: the workshop camera-ready, updated on 4 Dec 2026 with the five-model PRBC/KCl treatment-input audit behind check 3.</span></li>
           <li><time datetime="2026-12-12">12 Dec 2026</time><span>Poster at the WMHS workshop, NeurIPS 2026, Atlanta: 12:55–13:55, Hall C1.</span></li>
         </ul>
       </div>
@@ -182,6 +184,7 @@ footer p{margin:0 0 8px;max-width:76ch}
         <a class="btn plain" id="form" hidden rel="noopener">Feedback form</a>
       </div>
       <p style="margin-top:12px">Email: <span class="addr">bowenxi@asu.edu</span></p>
+      <p>Code is available on request: <a href="mailto:bowenxi@asu.edu?subject=ICU%20world%20models%3A%20code%20request">email us</a>.</p>
     </div>
   </section>
 </main>
@@ -195,7 +198,7 @@ footer p{margin:0 0 8px;max-width:76ch}
 <script>
 {
   // Set a URL to show its button; an empty value keeps the button hidden.
-  const LINKS = { paper: '', code: '', form: '' };
+  const LINKS = { paper: 'paper.pdf', code: '', form: '' };
   for (const id of Object.keys(LINKS)) {
     const a = document.getElementById(id);
     if (a && LINKS[id]) { a.href = LINKS[id]; a.hidden = false; }
